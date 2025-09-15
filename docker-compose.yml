@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: "postgresql://app:dev@db:5432/appdb"
+    depends_on:
+      - db
+    networks:
+      - privnet
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: appdb
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    networks:
+      - privnet
+
+networks:
+  privnet: {}
+
+volumes:
+  dbdata: {}
